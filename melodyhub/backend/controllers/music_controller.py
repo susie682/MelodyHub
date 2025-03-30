@@ -12,7 +12,7 @@ def get_all_music():
     music_list = [
         {"id": "1", "title": "Baby", "artist": "Justin Bieber&Ludacris", "file": "/static/music/Baby.mp3"},
         {"id": "2", "title": "布拉格广场", "artist": "Jolin Tsai", "file": "/static/music/布拉格广场.mp3"},
-        {"id": "3", "title": "Apologize", "artist": "Timbaland", "file": "/static/music/Apologize.mp3"}
+        {"id": "3", "title": "Apologize", "artist": "Timbaland", "file": "/static/music/Apologize.mp3"},
         {"id": "4", "title": "风吹麦浪", "artist": "Jian Lee", "file": "/static/music/风吹麦浪.mp3"}
 
     ]
