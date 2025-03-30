@@ -1,0 +1,40 @@
+/* src/styles/App.module.css */
+/* Global styles for the MelodyHub application */
+/* MelodyHub 应用全局样式 */
+
+.homeContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+  }
+  
+  .listsContainer {
+    display: flex;
+    width: 100%;
+    max-width: 1200px;
+    margin-bottom: 20px;
+  }
+  
+  .leftPanel {
+    flex: 1;
+    margin-right: 10px;
+    padding: 10px;
+    border: 1px solid #ccc;
+  }
+  
+  .rightPanel {
+    flex: 1;
+    margin-left: 10px;
+    padding: 10px;
+    border: 1px solid #ccc;
+  }
+  
+  .playerContainer {
+    width: 100%;
+    max-width: 1200px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    text-align: center;
+  }
+  
