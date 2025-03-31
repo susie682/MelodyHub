@@ -13,8 +13,21 @@ const MusicPlayer = () => {
   // 当 currentMusic 改变时自动播放
   useEffect(() => {
     if (currentMusic && audioRef.current) {
-      audioRef.current.load();
-      audioRef.current.play();
+      console.log("Current music object:", currentMusic);//debug
+      console.log("Current music file:", currentMusic.file);//debug
+      
+      const audio = audioRef.current;
+
+      //finished playing
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+
+      //play again
+      //audioRef.current.load();
+      audioRef.current.play().catch((error) => {
+        console.error("Error playing music: ", error);
+      }
+      );
     }
   }, [currentMusic]);
 
@@ -34,8 +47,7 @@ const MusicPlayer = () => {
         <div>
           <p>Now Playing: {currentMusic.title} - {currentMusic.artist}</p>
           {/* HTML5 audio 标签播放音乐 */}
-          <audio ref={audioRef} controls>
-            <source src={currentMusic.file} type="audio/mpeg" />
+          <audio ref={audioRef} controls src={currentMusic.file}>
             Your browser does not support the audio element.
           </audio>
           <button onClick={togglePlayMode}>

@@ -5,8 +5,9 @@
 import React, { useContext } from 'react';
 import { MusicContext } from '../contexts/MusicContext';
 
+
 const FavoriteList = () => {
-  const { favorites, selectMusic } = useContext(MusicContext);
+  const { favorites, selectMusic, removeFavorite } = useContext(MusicContext);
 
   return (
     <div>
@@ -18,6 +19,8 @@ const FavoriteList = () => {
           {favorites.map((song) => (
             <li key={song.id} onClick={() => selectMusic(song)}>
               {song.title} - {song.artist}
+           <button onClick={() => removeFavorite(song.id)}>Remove</button>
+
             </li>
           ))}
         </ul>

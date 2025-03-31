@@ -7,6 +7,17 @@ import React, { createContext, useState, useEffect } from 'react';
 // 创建 MusicContext
 export const MusicContext = createContext();
 
+// 将文件名转换为完整 URL
+const transformFileUrl = (file) => {
+  // 如果 file 已经是完整的 URL，就直接返回
+  if (file.startsWith('http')) return file;
+  // 如果 file 已经以 /static/music 开头，则直接在前面加上服务器地址
+  if (file.startsWith('/static/music')) return `http://127.0.0.1:5000${file}`;
+
+  return `http://127.0.0.1:5000/static/music/${file}`;
+};
+
+
 // MusicProvider 组件：将全局状态提供给子组件使用
 export const MusicProvider = ({ children }) => {
   // 存储从后端 API 获取的音乐列表数据
@@ -28,8 +39,15 @@ export const MusicProvider = ({ children }) => {
         }
         // 解析 JSON 数据
         const data = await response.json();
+
+        // 假设后端返回的数据中 file 字段只是文件名，则拼接完整 URL，指向后端的 static/music 目录
+        const updatedData = data.map(item => ({
+          ...item,
+          file: transformFileUrl(item.file)
+        }));
+
         // 将获取到的数据设置到 musicList 状态中
-        setMusicList(data);
+        setMusicList(updatedData);
       } catch (err) {
         // 捕获并设置错误状态
         setError(err);
@@ -54,7 +72,13 @@ export const MusicProvider = ({ children }) => {
   // 添加歌曲到收藏列表，避免重复添加
   const addFavorite = (song) => {
     if (!favorites.find(item => item.id === song.id)) {
-      setFavorites([...favorites, song]);
+      //确保添加到收藏的歌曲 file字段也转换为完整 URL
+      const updateSong = {
+        ...song,
+        file: transformFileUrl(song.file)
+      };
+
+      setFavorites([...favorites, updateSong]);
     }
   };
 

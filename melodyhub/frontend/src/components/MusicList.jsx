@@ -7,7 +7,7 @@ import { MusicContext } from '../contexts/MusicContext';
 
 // MusicList 组件接收全局状态中的音乐列表，并展示列表项
 const MusicList = () => {
-  const { musicList, selectMusic } = useContext(MusicContext);
+  const { musicList, selectMusic, addFavorite } = useContext(MusicContext);
 
   return (
     <div>
@@ -16,6 +16,8 @@ const MusicList = () => {
         {musicList.map((song) => (
           <li key={song.id} onClick={() => selectMusic(song)}>
             {song.title} - {song.artist}
+          <button onClick={() => addFavorite(song)}>Add to Favorites</button>
+
           </li>
         ))}
       </ul>
