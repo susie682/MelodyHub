@@ -6,7 +6,7 @@ import React, { useContext, useState, useEffect, useRef } from 'react';
 import { MusicContext } from '../contexts/MusicContext';
 
 const MusicPlayer = () => {
-  const { currentMusic } = useContext(MusicContext);
+  const { currentMusic, musicList, selectMusic } = useContext(MusicContext);
   const [playMode, setPlayMode] = useState('sequential'); // 'single', 'sequential', 'random'
   const audioRef = useRef(null);
 
@@ -15,7 +15,7 @@ const MusicPlayer = () => {
     if (currentMusic && audioRef.current) {
       console.log("Current music object:", currentMusic);//debug
       console.log("Current music file:", currentMusic.file);//debug
-      
+
       const audio = audioRef.current;
 
       //finished playing
@@ -31,6 +31,50 @@ const MusicPlayer = () => {
     }
   }, [currentMusic]);
 
+  // 监听 audio 的 ended 事件，实现自动播放下一首的逻辑
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    const handleEnded = () => {
+      if (playMode === 'single') {
+        // 单曲循环：重置播放进度后重新播放
+        audio.currentTime = 0;
+        audio.play().catch((err) => console.error("Error replaying music: ", err));
+      } else if (playMode === 'sequential') {
+        playNextSequential();
+      } else if (playMode === 'random') {
+        playRandom();
+      }
+    };
+
+    audio.addEventListener('ended', handleEnded);
+
+    // 清理事件监听器
+    return () => {
+      audio.removeEventListener('ended', handleEnded);
+    };
+  }, [playMode, currentMusic, musicList]);
+
+  // 定义顺序播放下一首的函数
+  const playNextSequential = () => {
+    if (!musicList || musicList.length === 0 || !currentMusic) return;
+    const currentIndex = musicList.findIndex(item => item.id === currentMusic.id);
+    // 计算下一首索引（如果当前为最后一首则返回第一首）
+    const nextIndex = (currentIndex + 1) % musicList.length;
+    selectMusic(musicList[nextIndex]);
+  };
+
+  // 定义随机播放的函数
+  const playRandom = () => {
+    if (!musicList || musicList.length === 0) return;
+    let randomIndex;
+    do {
+      randomIndex = Math.floor(Math.random() * musicList.length);
+    } while (musicList[randomIndex].id === currentMusic?.id && musicList.length > 1);
+    selectMusic(musicList[randomIndex]);
+  };
+  
   // 播放模式切换按钮点击事件
   const togglePlayMode = () => {
     // 循环切换播放模式：单曲 -> 顺序 -> 随机
