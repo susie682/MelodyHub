@@ -14,7 +14,6 @@
   },
 
   "scripts": {
-   "start": "concurrently \"cd backend && python app.py\" \"cd frontend && npm run dev\"",
   "dev": "concurrently \"cd backend && python app.py\" \"cd frontend && npm run dev\""
 },
   "devDependencies": {
