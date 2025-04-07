@@ -3,12 +3,12 @@
 # Flask 应用入口文件，初始化应用、加载中间件及路由
 
 from flask import Flask
-from flask_cors import CORS
+from flask_cors import CORS   # Import CORS for handling Cross-Origin Resource Sharing
 from routes.music import music_bp
 from routes.favorites import favorites_bp
 from middleware.error_handler import register_error_handlers
 
-app = Flask(__name__)
+app = Flask(__name__) # Initialize Flask application
 CORS(app)  # Enable Cross-Origin Resource Sharing for all domains
 
 # Register Blueprints: mount API endpoints under /api
