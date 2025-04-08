@@ -61,7 +61,12 @@ export const MusicProvider = ({ children }) => {
   }, []); // 空依赖数组表示仅在组件挂载时执行一次
 
   // 其他全局状态：收藏列表和当前播放音乐
-  const [favorites, setFavorites] = useState([]);
+  const [favorites, setFavorites] = useState(() => {
+    // 从 localStorage 中获取收藏列表，如果没有则返回空数组
+    const savedFavorites = localStorage.getItem('favorites');
+    return savedFavorites ? JSON.parse(savedFavorites) : [];
+  }
+  );
   const [currentMusic, setCurrentMusic] = useState(null);
 
   // 选择要播放的音乐
@@ -87,6 +92,12 @@ export const MusicProvider = ({ children }) => {
     setFavorites(favorites.filter(item => item.id !== songId));
   };
 
+  // 每次 favorites 更新时，将其保存到 localStorage
+  useEffect(() => {
+    localStorage.setItem('favorites', JSON.stringify(favorites));
+  }
+  , [favorites]);
+  
   return (
     <MusicContext.Provider value={{
       musicList,   // 后端获取的音乐列表数据
