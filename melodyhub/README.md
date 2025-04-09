@@ -93,7 +93,7 @@ There are some steps for you to run this demo:
    
    State Management：
       Uses Context API (src/contexts/MusicContext.js)
-      Stores musicList, currentMusic, favories
+      Stores musicList, currentMusic, favorite music
    
    Component Structure：
       MusicList.jsx – shows all songs
