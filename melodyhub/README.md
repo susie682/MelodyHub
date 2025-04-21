@@ -1,5 +1,3 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/2WEVFWWf)
-
 Weclome to Melodyhub! 
 There are some steps for you to run this demo:
 
@@ -61,7 +59,7 @@ There are some steps for you to run this demo:
    So, you can input the command below, and you can run frontend and backend application simultaneously:
    npm run dev
 
-3、Key Features
+3. Key Features
    1.Fetch & Display a song catalog from Flask API
    
    2.Play Modes:
@@ -73,7 +71,7 @@ There are some steps for you to run this demo:
       Add/remove songs to your in‑memory favorites list
    
 
-4、Tech Stack & Architecture
+4. Tech Stack & Architecture
    Front‑end: 
       React, Context API, CSS Modules, handles UI & state
    Back‑end: 
